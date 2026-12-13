@@ -223,7 +223,7 @@ function playSound(type){
     }
 
     const sounds={
-      delete:{frequency:180,end:65,duration:.22,wave:'sine'},
+      delete:{frequency:650,end:420,duration:.10,wave:'sine'},
       clear:{frequency:420,end:90,duration:.42,wave:'sawtooth'},
       save:{frequency:520,end:780,duration:.13,wave:'sine'},
       note:{frequency:620,end:920,duration:.18,wave:'sine'},
@@ -262,7 +262,7 @@ function playSound(type){
 
     if(type==='delete'){
   gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(.07,now+.04);
+  gain.gain.exponentialRampToValueAtTime(.035,now+.02);
   gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
 }else{
   gain.gain.setValueAtTime(.0001,now);
