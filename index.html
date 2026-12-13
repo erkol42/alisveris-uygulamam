@@ -223,13 +223,32 @@ function playSound(type){
     }
 
     const sounds={
-      delete:{frequency:260,end:130,duration:.16,wave:'triangle'},
+      delete:{frequency:180,end:65,duration:.22,wave:'sine'},
       save:{frequency:520,end:780,duration:.13,wave:'sine'},
       note:{frequency:620,end:920,duration:.18,wave:'sine'},
-      urgent:{frequency:880,end:520,duration:.28,wave:'triangle'}
+      urgent:{frequency:880,end:880,duration:.12,wave:'sine'}
     };
 
     const sound=sounds[type];
+    if(type==='urgent'){
+  [0,.22].forEach(delay=>{
+    setTimeout(()=>{
+      const osc=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+      const now=audioContext.currentTime;
+      osc.type='sine';
+      osc.frequency.value=880;
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(.12,now+.01);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+.13);
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.start(now);
+      osc.stop(now+.14);
+    },delay*1000);
+  });
+  return;
+}
     if(!sound)return;
 
     const oscillator=audioContext.createOscillator();
@@ -240,9 +259,15 @@ function playSound(type){
     oscillator.frequency.setValueAtTime(sound.frequency,now);
     oscillator.frequency.exponentialRampToValueAtTime(sound.end,now+sound.duration);
 
-    gain.gain.setValueAtTime(.0001,now);
-    gain.gain.exponentialRampToValueAtTime(.12,now+.015);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+sound.duration);
+    if(type==='delete'){
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.07,now+.04);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
+}else{
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.12,now+.015);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+sound.duration);
+}
 
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
@@ -521,6 +546,7 @@ document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click
 $('clear').onclick=async()=>{
   const ids=items.filter(x=>x.done).map(x=>x.id);if(!ids.length)return;
   if(!confirm(`${ids.length} alınmış ürün listeden silinsin mi?`))return;
+    setTimeout(()=>playSound('delete'),50);
   const {error}=await client.from(TABLE).delete().in('id',ids);
   if(error){notify('Temizlenemedi: '+error.message);return;}
   await loadItems(true);notify('Alınan ürünler temizlendi.');
