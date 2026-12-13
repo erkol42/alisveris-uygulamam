@@ -265,7 +265,7 @@ if(type==='delete'){
   const volume=audioContext.createGain();
 
   noise.buffer=buffer;
-  filter.type='lowpass';
+  filter.type='highpass';
   filter.frequency.value=2200;
 
   const now=audioContext.currentTime;
@@ -449,7 +449,7 @@ async function editItem(item){
 }
 async function deleteItem(item){
   if(!(await askDeleteConfirm()))return;
-    setTimeout(()=>playSound('clear'),50);
+    setTimeout(()=>playSound('delete'),50);
   const {error}=await client.from(TABLE).delete().eq('id',item.id);
   if(error){notify('Silinemedi: '+error.message);return;}
   await loadItems(true);notify('Ürün silindi');
