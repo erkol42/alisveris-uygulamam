@@ -167,7 +167,7 @@ function fromRow(row){
 }
 async function loadItems(silent=false){
   if(!currentUser) return;
-  const {data,error}=await client.from(TABLE).select('id,name,quantity,is_bought,created_by,created_at,bought_at,note,note_by,note_updated_at,price_history').order('created_at',{ascending:false});
+  const {data,error}=await client.from(TABLE).select('id,name,quantity,is_bought,created_by,created_by_email,created_at,bought_at,note,note_by,note_updated_at,price_history').order('created_at',{ascending:false});
   if(error){if(!silent) notify('Liste yüklenemedi: '+error.message);return;}
   items=(data||[]).map(fromRow);
   render();
