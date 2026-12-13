@@ -723,6 +723,40 @@ function closeDeleteConfirm(answer){
 document.getElementById('cancelAddPerson').addEventListener('click',()=>{
   document.getElementById('addPersonModal').style.display='none';
 });
-    </script>
+  document.getElementById('saveAddPerson').addEventListener('click', async () => {
+  const name = document.getElementById('newPersonName').value.trim();
+  const email = document.getElementById('newPersonEmail').value.trim();
+  const password = document.getElementById('newPersonPassword').value;
+
+  if (!name || !email || !password) {
+    alert('Lütfen tüm alanları doldur.');
+    return;
+  }
+
+  if (password.length < 8) {
+    alert('Şifre en az 8 karakter olmalı.');
+    return;
+  }
+
+  const { data, error } = await client.functions.invoke('create-user', {
+    body: {
+      full_name: name,
+      email: email,
+      password: password
+    }
+  });
+
+  if (error || data?.error) {
+    alert('Kişi eklenemedi: ' + (data?.error || error.message));
+    return;
+  }
+
+  alert('Kişi başarıyla eklendi.');
+  document.getElementById('addPersonModal').style.display = 'none';
+  document.getElementById('newPersonName').value = '';
+  document.getElementById('newPersonEmail').value = '';
+  document.getElementById('newPersonPassword').value = '';
+});  
+  </script>
 </body>
 </html>
