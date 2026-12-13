@@ -914,7 +914,67 @@ function showAppConfirm(message) {
           return;
         }
 
-        alert('Hesap başarıyla silindi.');
+        const successToast = document.createElement('div');
+
+successToast.style.cssText = `
+  position:fixed;
+  left:50%;
+  bottom:35px;
+  transform:translateX(-50%);
+  z-index:30000;
+  width:calc(100% - 40px);
+  max-width:340px;
+  padding:22px;
+  border-radius:24px;
+  background:#edf5eb;
+  box-shadow:0 8px 30px #0002;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  animation:successPop .4s ease;
+`;
+
+successToast.innerHTML = `
+  <div style="
+    width:52px;height:52px;min-width:52px;
+    border-radius:50%;
+    background:#d5e9d5;
+    color:#4c8058;
+    display:flex;align-items:center;
+    justify-content:center;
+    font-size:30px;font-weight:bold;
+    animation:checkPop .5s ease;
+  ">✓</div>
+  <div>
+    <div style="font-size:17px;font-weight:700;color:#34483e;">
+      İşlem Başarılı!
+    </div>
+    <div style="font-size:13px;color:#718477;margin-top:5px;">
+      Hesap başarıyla silindi.
+    </div>
+  </div>
+`;
+
+const successStyle = document.createElement('style');
+successStyle.textContent = `
+  @keyframes successPop {
+    from { opacity:0; transform:translate(-50%,20px); }
+    to { opacity:1; transform:translate(-50%,0); }
+  }
+  @keyframes checkPop {
+    0% { transform:scale(0); }
+    70% { transform:scale(1.2); }
+    100% { transform:scale(1); }
+  }
+`;
+
+document.body.appendChild(successStyle);
+document.body.appendChild(successToast);
+
+setTimeout(() => {
+  successToast.remove();
+  successStyle.remove();
+}, 2800);
         loadManagedUsers();
       });
 
