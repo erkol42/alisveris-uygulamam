@@ -846,6 +846,20 @@ async function loadManagedUsers() {
           });
 
         if (deleteError || result?.error) {
+  let errorMessage = result?.error || deleteError?.message || 'Bilinmeyen hata';
+
+  if (deleteError?.context) {
+    try {
+      const errorBody = await deleteError.context.json();
+      errorMessage = errorBody.error || errorBody.message || errorMessage;
+    } catch (e) {}
+  }
+
+  alert('Silme başarısız: ' + errorMessage);
+  deleteButton.disabled = false;
+  deleteButton.textContent = 'Hesabı Sil';
+  return;
+}
           alert('Silme başarısız: ' + (result?.error || deleteError.message));
           deleteButton.disabled = false;
           deleteButton.textContent = 'Hesabı Sil';
