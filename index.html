@@ -150,6 +150,7 @@ header > div:first-child{
     <div class="userline" id="userLine"></div>
   </div>
   <div class="top-actions">
+    <button class="logout" id="addPersonButton" type="button">＋ Kişi Ekle</button>
     <button class="logout" id="logoutButton" type="button">Çıkış</button>
     <button class="logout" id="enableNotifications" type="button">🔔 Bildirimleri Aç</button>
     <div class="basket">🛍️</div>
@@ -701,6 +702,27 @@ function closeDeleteConfirm(answer){
   }
 }
 </script>
+<div id="addPersonModal" style="display:none;position:fixed;inset:0;background:#0008;z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#f6f8f3;padding:22px;border-radius:18px;width:100%;max-width:360px;">
+    <h3 style="margin-top:0;">＋ Yeni Kişi Ekle</h3>
+    <input id="newPersonName" placeholder="Ad Soyad" style="width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;">
+    <input id="newPersonEmail" type="email" placeholder="E-posta adresi" style="width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;">
+    <input id="newPersonPassword" type="password" placeholder="Giriş şifresi (en az 8 karakter)" style="width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;">
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button id="cancelAddPerson" type="button" style="flex:1;padding:12px;border:0;border-radius:10px;">Vazgeç</button>
+      <button id="saveAddPerson" type="button" style="flex:1;padding:12px;border:0;border-radius:10px;background:#66866d;color:white;">Kişiyi Ekle</button>
+    </div>
+    <p id="addPersonMessage" style="font-size:13px;"></p>
+  </div>
+</div>
+  <script>
+  document.getElementById('addPersonButton').addEventListener('click',()=>{
+  document.getElementById('addPersonModal').style.display='flex';
+});
 
+document.getElementById('cancelAddPerson').addEventListener('click',()=>{
+  document.getElementById('addPersonModal').style.display='none';
+});
+    </script>
 </body>
 </html>
