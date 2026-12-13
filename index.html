@@ -532,7 +532,16 @@ function renderPrices(){
     const date=document.createElement('div');date.className='price-date';date.textContent=stamp(row.created_at);
     const by=document.createElement('div');by.className='price-by';by.textContent='Ekleyen: '+displayName(row.added_by||'');
     left.append(val,date,by);
-    const del=document.createElement('button');del.type='button';del.className='price-delete';del.textContent='▢';del.title='Fiyatı sil';del.onclick=()=>deletePrice(row.id);
+    const del=document.createElement('button');
+del.type='button';
+del.className='price-delete';
+del.textContent='▢';
+del.title='Fiyatı sil';
+del.addEventListener('click',(event)=>{
+  event.preventDefault();
+  event.stopPropagation();
+  deletePrice(row.id);
+});
     wrap.append(left,del);list.append(wrap);
   });
 }
