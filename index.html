@@ -151,6 +151,7 @@ header > div:first-child{
   </div>
   <div class="top-actions">
     <button class="logout" id="addPersonButton" type="button">＋ Kişi Ekle</button>
+    <button class="logout" id="manageUsersButton" type="button" style="display:none;">👥 Kişileri Yönet</button>
     <button class="logout" id="logoutButton" type="button">Çıkış</button>
     <button class="logout" id="enableNotifications" type="button">🔔 Bildirimleri Aç</button>
     <div class="basket">🛍️</div>
@@ -193,6 +194,15 @@ const TABLE = 'shopping_items';
 const VAPID_PUBLIC_KEY = 'BBN_Cqr2MnN-r3MwqdJdLsJLggNtYoW3PyfDGa3WFkXhK5xf1HwYwbfncLRJ0vV0mm_a9dbzAtwHezIaSAVAEV4';
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
+});
+  const ADMIN_EMAIL = "muhammet.erkol.42@gmail.com";
+
+client.auth.getUser().then(({ data }) => {
+  const isAdmin =
+    data.user?.email?.toLowerCase() === ADMIN_EMAIL;
+
+  document.getElementById("manageUsersButton").style.display =
+    isAdmin ? "inline-block" : "none";
 });
 let items=[],currentUser=null,filter='todo',toastTimer=null,refreshTimer=null,channel=null,activeItem=null,serviceWorkerRegistration=null;
 
@@ -715,55 +725,38 @@ function closeDeleteConfirm(answer){
     <p id="addPersonMessage" style="font-size:13px;"></p>
   </div>
 </div>
+  <div id="manageUsersModal" style="display:none;position:fixed;inset:0;background:#0008;z-index:10000;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#f6f8f3;padding:22px;border-radius:18px;width:100%;max-width:360px;max-height:80vh;overflow:auto;">
+    <h3 style="margin-top:0;">👥 Kişileri Yönet</h3>
+    <div id="manageUsersList">Kişiler yükleniyor...</div>
+    <button id="closeManageUsers" type="button" style="width:100%;padding:12px;margin-top:14px;border:0;border-radius:10px;">Kapat</button>
+  </div>
+</div>
   <script>
-  document.getElementById('addPersonButton').addEventListener('click',()=>{
-  document.getElementById('saveAddPerson').addEventListener('click', async()=>{
-  const full_name=document.getElementById('newPersonName').value.trim();
-  const email=document.getElementById('newPersonEmail').value.trim();
-  const password=document.getElementById('newPersonPassword').value;
-  const message=document.getElementById('addPersonMessage');
-
-  if(!full_name || !email || !password){
-    message.textContent='Lütfen tüm alanları doldur.';
-    return;
-  }
-
-  message.textContent='Kişi ekleniyor...';
-
-  const {data,error}=await client.functions.invoke('create-user',{
-    body:{full_name,email,password}
-  });
-
-  if(error){
-    message.textContent='Hata: '+error.message;
-    return;
-  }
-
-  message.textContent='Kişi başarıyla eklendi.';
-  document.getElementById('newPersonName').value='';
-  document.getElementById('newPersonEmail').value='';
-  document.getElementById('newPersonPassword').value='';
-});
-    document.getElementById('addPersonModal').style.display='flex';
+  
+// Kişi ekleme penceresini aç
+document.getElementById('addPersonButton').addEventListener('click', () => {
+  document.getElementById('addPersonModal').style.display = 'flex';
 });
 
-document.getElementById('cancelAddPerson').addEventListener('click',()=>{
-  document.getElementById('addPersonModal').style.display='none';
-});
-  document.getElementById('saveAddPerson').addEventListener('click', async () => {
+// Kişi ekleme
+document.getElementById('saveAddPerson').addEventListener('click', async () => {
   const name = document.getElementById('newPersonName').value.trim();
   const email = document.getElementById('newPersonEmail').value.trim();
   const password = document.getElementById('newPersonPassword').value;
+  const message = document.getElementById('addPersonMessage');
 
   if (!name || !email || !password) {
-    alert('Lütfen tüm alanları doldur.');
+    message.textContent = 'Lütfen tüm alanları doldur.';
     return;
   }
 
   if (password.length < 8) {
-    alert('Şifre en az 8 karakter olmalı.');
+    message.textContent = 'Şifre en az 8 karakter olmalı.';
     return;
   }
+
+  message.textContent = 'Kişi ekleniyor...';
 
   const { data, error } = await client.functions.invoke('create-user', {
     body: {
@@ -774,16 +767,113 @@ document.getElementById('cancelAddPerson').addEventListener('click',()=>{
   });
 
   if (error || data?.error) {
-    alert('Kişi eklenemedi: ' + (data?.error || error.message));
+    message.textContent = 'Hata: ' + (data?.error || error.message);
     return;
   }
 
-  alert('Kişi başarıyla eklendi.');
-  document.getElementById('addPersonModal').style.display = 'none';
+  message.textContent = 'Kişi başarıyla eklendi.';
   document.getElementById('newPersonName').value = '';
   document.getElementById('newPersonEmail').value = '';
   document.getElementById('newPersonPassword').value = '';
-});  
+});
+
+// Kişi ekleme penceresini kapat
+document.getElementById('cancelAddPerson').addEventListener('click', () => {
+  document.getElementById('addPersonModal').style.display = 'none';
+});
+
+// Kullanıcıları listele
+async function loadManagedUsers() {
+  const list = document.getElementById('manageUsersList');
+  list.textContent = 'Kişiler yükleniyor...';
+
+  const { data, error } = await client.functions.invoke('manage-users', {
+    body: { action: 'list' }
+  });
+
+  if (error || data?.error) {
+    list.textContent = 'Hata: ' + (data?.error || error.message);
+    return;
+  }
+
+  list.innerHTML = '';
+
+  if (!data.users || data.users.length === 0) {
+    list.textContent = 'Henüz kullanıcı bulunamadı.';
+    return;
+  }
+
+  data.users.forEach(user => {
+    const item = document.createElement('div');
+    item.style.cssText = 'padding:12px 0;border-bottom:1px solid #ddd;';
+
+    const name = document.createElement('div');
+    name.style.fontWeight = '600';
+    name.textContent = user.full_name || user.email || 'İsimsiz kullanıcı';
+
+    const email = document.createElement('div');
+    email.style.fontSize = '13px';
+    email.style.color = '#777';
+    email.textContent = user.email || '';
+
+    item.appendChild(name);
+    item.appendChild(email);
+
+    if (user.is_admin) {
+      const admin = document.createElement('div');
+      admin.textContent = 'Ana yönetici';
+      admin.style.cssText = 'font-size:12px;color:#47734d;margin-top:5px;';
+      item.appendChild(admin);
+    } else {
+      const deleteButton = document.createElement('button');
+      deleteButton.textContent = 'Hesabı Sil';
+      deleteButton.style.cssText = 'margin-top:9px;padding:8px 13px;border:0;border-radius:8px;background:#b94b45;color:white;';
+
+      deleteButton.addEventListener('click', async () => {
+        if (!confirm((user.email || 'Bu kişi') + ' hesabını silmek istediğine emin misin?')) {
+          return;
+        }
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = 'Siliniyor...';
+
+        const { data: result, error: deleteError } =
+          await client.functions.invoke('manage-users', {
+            body: {
+              action: 'delete',
+              user_id: user.id
+            }
+          });
+
+        if (deleteError || result?.error) {
+          alert('Silme başarısız: ' + (result?.error || deleteError.message));
+          deleteButton.disabled = false;
+          deleteButton.textContent = 'Hesabı Sil';
+          return;
+        }
+
+        alert('Hesap başarıyla silindi.');
+        loadManagedUsers();
+      });
+
+      item.appendChild(deleteButton);
+    }
+
+    list.appendChild(item);
+  });
+}
+
+// Kişileri yönet penceresini aç
+document.getElementById('manageUsersButton').addEventListener('click', () => {
+  document.getElementById('manageUsersModal').style.display = 'flex';
+  loadManagedUsers();
+});
+
+// Kişileri yönet penceresini kapat
+document.getElementById('closeManageUsers').addEventListener('click', () => {
+  document.getElementById('manageUsersModal').style.display = 'none';
+});
+
   </script>
 </body>
 </html>
