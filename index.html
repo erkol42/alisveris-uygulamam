@@ -449,7 +449,7 @@ async function editItem(item){
 }
 async function deleteItem(item){
   if(!confirm('"'+item.name+'" listeden silinsin mi?'))return;
-    setTimeout(()=>playSound('delete'),50);
+    setTimeout(()=>playSound('clear'),50);
   const {error}=await client.from(TABLE).delete().eq('id',item.id);
   if(error){notify('Silinemedi: '+error.message);return;}
   await loadItems(true);notify('Ürün silindi');
