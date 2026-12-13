@@ -549,7 +549,11 @@ $('saveNote').onclick=async()=>{
 };
 $('deleteNote').onclick=async()=>{
   if(!activeItem)return;
-  if(!confirm('Bu ürünün notu silinsin mi?'))return;
+  const confirmed = await showAppConfirm(
+  'Bu ürünün notu silinsin mi?',
+  'Notu Sil'
+);
+if(!confirmed)return;
   const itemName=activeItem.name;
   const ok=await saveItemFields({note:'',note_by:null,note_updated_at:null},'Not silindi.',`${displayName(currentUser.email)}, "${itemName}" ürününün notunu sildi.`);
   if(ok){$('noteInput').value='';closeSheet('noteSheet');}
