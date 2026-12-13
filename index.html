@@ -114,7 +114,18 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 const SUPABASE_URL = 'https://bwwjjakpzxfpehcixbko.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_AVRd1SwnYqO5kXUg2_ni2A_5a8QUJGl';
 const TABLE = 'shopping_items';
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storage: window.localStorage
+    }
+  }
+);
 let items = [], currentUser = null, filter = 'all', toastTimer, refreshTimer, channel;
 
 const $ = id => document.getElementById(id);
