@@ -448,7 +448,7 @@ async function editItem(item){
   sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, "${clean}" ürününün adını değiştirdi.`);
 }
 async function deleteItem(item){
-  if(!confirm('"'+item.name+'" listeden silinsin mi?'))return;
+  if(!(await askDeleteConfirm()))return;
     setTimeout(()=>playSound('clear'),50);
   const {error}=await client.from(TABLE).delete().eq('id',item.id);
   if(error){notify('Silinemedi: '+error.message);return;}
@@ -667,6 +667,37 @@ function closeClearConfirm(answer){
   if(clearConfirmResolve){
     clearConfirmResolve(answer);
     clearConfirmResolve=null;
+  }
+}
+</script>
+
+<div id="deleteConfirm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10000;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fbfaf6;border-radius:28px;padding:25px;width:100%;max-width:340px;text-align:center;">
+    <div style="font-size:52px;color:#d87575;font-weight:600;margin-bottom:12px;">×</div>
+    <h2 style="color:#40564b;">Ürünü silmek istiyor musun?</h2>
+    <p style="color:#777;">Bu ürün alışveriş listesinden silinecek.</p>
+    <div style="display:flex;gap:12px;margin-top:24px;">
+      <button onclick="closeDeleteConfirm(false)" style="flex:1;padding:14px;border:0;border-radius:16px;background:#e8e8e3;color:#555;font-weight:bold;">İptal</button>
+      <button onclick="closeDeleteConfirm(true)" style="flex:1;padding:14px;border:0;border-radius:16px;background:#748f80;color:white;font-weight:bold;">Sil</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let deleteConfirmResolve;
+
+function askDeleteConfirm(){
+  document.getElementById('deleteConfirm').style.display='flex';
+  return new Promise(resolve=>{
+    deleteConfirmResolve=resolve;
+  });
+}
+
+function closeDeleteConfirm(answer){
+  document.getElementById('deleteConfirm').style.display='none';
+  if(deleteConfirmResolve){
+    deleteConfirmResolve(answer);
+    deleteConfirmResolve=null;
   }
 }
 </script>
