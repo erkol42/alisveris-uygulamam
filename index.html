@@ -231,7 +231,41 @@ function notify(message){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800);
 }
-  
+ function showAppConfirm(message, confirmLabel='Hesabı Sil'){
+  return new Promise((resolve)=>{
+    const modal=document.createElement('div');
+    modal.style.cssText='position:fixed;inset:0;background:#0007;z-index:20000;display:flex;align-items:center;justify-content:center;padding:22px;';
+
+    const box=document.createElement('div');
+    box.style.cssText='background:#f6f8f3;padding:24px;border-radius:22px;width:100%;max-width:340px;text-align:center;';
+
+    const title=document.createElement('h3');
+    title.textContent='🌿 Emin misin?';
+
+    const text=document.createElement('p');
+    text.textContent=message;
+    text.style.color='#777';
+
+    const buttons=document.createElement('div');
+    buttons.style.cssText='display:flex;gap:10px;margin-top:22px;';
+
+    const cancel=document.createElement('button');
+    cancel.textContent='Vazgeç';
+    cancel.style.cssText='flex:1;padding:13px;border:0;border-radius:12px;background:#e9eee8;color:#52665b;font-weight:bold;';
+
+    const confirm=document.createElement('button');
+    confirm.textContent=confirmLabel;
+    confirm.style.cssText='flex:1;padding:13px;border:0;border-radius:12px;background:#718b7c;color:white;font-weight:bold;';
+
+    cancel.onclick=()=>{modal.remove();resolve(false);};
+    confirm.onclick=()=>{modal.remove();resolve(true);};
+
+    buttons.append(cancel,confirm);
+    box.append(title,text,buttons);
+    modal.append(box);
+    document.body.append(modal);
+  });
+} 
 let audioContext=null;
 
 function playSound(type){
@@ -565,8 +599,9 @@ async function deletePrice(id){
   if(!activeItem)return;
 
   const confirmed = await showAppConfirm(
-    `"${activeItem.name}" ürününün bu fiyat kaydını silmek istiyor musun?`
-  );
+  `"${activeItem.name}" ürününün bu fiyat kaydını silmek istiyor musun?`,
+  'Fiyatı Sil'
+);
 
   if(!confirmed)return;
 
@@ -865,58 +900,6 @@ async function loadManagedUsers() {
       const deleteButton = document.createElement('button');
       deleteButton.textContent = 'Hesabı Sil';
       deleteButton.style.cssText = 'margin-top:9px;padding:8px 13px;border:0;border-radius:8px;background:#b94b45;color:white;';
-
-function showAppConfirm(message) {
-  return new Promise((resolve) => {
-    const modal = document.createElement('div');
-    modal.style.cssText = `
-      position:fixed;inset:0;background:#0007;
-      z-index:20000;display:flex;align-items:center;
-      justify-content:center;padding:22px;
-    `;
-
-    const box = document.createElement('div');
-    box.style.cssText = `
-      background:#f6f8f3;padding:24px;
-      border-radius:22px;width:100%;max-width:340px;
-      box-shadow:0 12px 40px #0002;
-    `;
-
-    const title = document.createElement('h3');
-    title.textContent = '🛒 Hesap silinsin mi?';
-    title.style.cssText = 'margin:0 0 12px;color:#34483e;font-size:21px;';
-
-    const text = document.createElement('p');
-    text.textContent = message;
-    text.style.cssText = 'color:#777;margin-bottom:22px;line-height:1.5;';
-
-    const buttons = document.createElement('div');
-    buttons.style.cssText = 'display:flex;gap:10px;';
-
-    const cancel = document.createElement('button');
-    cancel.textContent = 'Vazgeç';
-    cancel.style.cssText = 'flex:1;padding:13px;border:0;border-radius:12px;background:#e9eee8;color:#52665b;font-weight:bold;';
-
-    const confirm = document.createElement('button');
-    confirm.textContent = 'Hesabı Sil';
-    confirm.style.cssText = 'flex:1;padding:13px;border:0;border-radius:12px;background:#a65d50;color:white;font-weight:bold;';
-
-    cancel.onclick = () => {
-      modal.remove();
-      resolve(false);
-    };
-
-    confirm.onclick = () => {
-      modal.remove();
-      resolve(true);
-    };
-
-    buttons.append(cancel, confirm);
-    box.append(title, text, buttons);
-    modal.append(box);
-    document.body.append(modal);
-  });
-}
 
       deleteButton.addEventListener('click', async () => {
         if (!(await showAppConfirm((user.email || 'Bu kişi') + ' hesabını silmek istiyor musun?'))) {
