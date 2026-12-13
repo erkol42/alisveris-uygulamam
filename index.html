@@ -551,9 +551,22 @@ $('addPrice').onclick=async()=>{
 };
 async function deletePrice(id){
   if(!activeItem)return;
-  const itemName=activeItem.name;
-  const prices=(activeItem.prices||[]).filter(p=>p.id!==id);
-  const ok=await saveItemFields({price_history:prices},'Fiyat silindi.',`${displayName(currentUser.email)}, "${itemName}" ürününün fiyat kaydını sildi.`);
+
+  const confirmed = await showAppConfirm(
+    `"${activeItem.name}" ürününün bu fiyat kaydını silmek istiyor musun?`
+  );
+
+  if(!confirmed)return;
+
+  const itemName = activeItem.name;
+  const prices = (activeItem.prices || []).filter(p => p.id !== id);
+
+  const ok = await saveItemFields(
+    {price_history:prices},
+    'Fiyat silindi...',
+    `${displayName(currentUser.email)}, "${itemName}" ürününün fiyat kaydını sildi.`
+  );
+
   if(ok)renderPrices();
 }
 $('loginForm').addEventListener('submit',async event=>{
