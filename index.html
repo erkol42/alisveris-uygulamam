@@ -114,7 +114,16 @@ header > div:first-child{
   width:100%;
 }
 .basket{
-  margin-left:auto;
+  margin-left:14px;
+  width:64px;
+  height:64px;
+  flex:0 0 64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:22px;
+  background:#e4eee7;
+  font-size:30px;
 }
 .logout{background:#e5e9e2;color:#637166;padding:9px 10px;border-radius:12px;font-size:11px;font-weight:750}
 .userline{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
@@ -143,18 +152,20 @@ header > div:first-child{
 
 <div id="app">
 <header>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
   <div>
     <div class="eyebrow">ORTAK ALIŞVERİŞ LİSTENİZ</div>
     <div class="title">Alışverişim 🛒</div>
     <div class="sub">Alışverişini kolayca takip et.</div>
     <div class="userline" id="userLine"></div>
   </div>
+      <div class="basket">🛍️</div>
+</div>
   <div class="top-actions">
     <button class="logout" id="addPersonButton" type="button">＋ Kişi Ekle</button>
     <button class="logout" id="manageUsersButton" type="button" style="display:none;">👥 Kişileri Yönet</button>
     <button class="logout" id="logoutButton" type="button">Çıkış</button>
     <button class="logout" id="enableNotifications" type="button">🔔 Bildirimleri Aç</button>
-    <div class="basket">🛍️</div>
   </div>
 </header>
 <section class="card">
