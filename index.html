@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9eee8">
-  <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
 <title>Alışverişim</title>
 <style>
-:root{--bg:#eef1ec;--paper:#fbfaf6;--ink:#343d39;--muted:#858e87;--green:#718b7c;--green-dark:#526f60;--sage:#e2ebe3;--rose:#c77d80;--rose-bg:#f5e5e3;--sand:#e9e1d3;--line:#e7e8e1;--shadow:0 8px 24px rgba(56,69,59,.07)}
+:root{
+ --bg:#eef1ec;--paper:#fbfaf6;--ink:#343d39;--muted:#858e87;
+ --green:#718b7c;--green-dark:#526f60;--sage:#e2ebe3;
+ --rose:#c77d80;--rose-bg:#f5e5e3;--blue:#8298a6;--blue-bg:#e7edf0;
+ --sand:#e9e1d3;--line:#e7e8e1;--shadow:0 8px 24px rgba(56,69,59,.07)
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(env(safe-area-inset-top) + 18px) 15px calc(env(safe-area-inset-bottom) + 28px);max-width:680px;margin-inline:auto}
 button,input{font:inherit}button{border:0;cursor:pointer}
@@ -17,7 +20,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .title{font-size:30px;font-weight:850;letter-spacing:-1px;margin:5px 0}
 .sub{font-size:13px;color:var(--muted)}
 .basket{width:53px;height:53px;border-radius:18px;background:var(--sage);display:grid;place-items:center;font-size:26px}
-.card{background:var(--paper);border:1px solid #fff;border-radius:20px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+.card{background:var(--paper);border:1px solid #ffffff;border-radius:20px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
 .statline,.smallline,.listhead{display:flex;justify-content:space-between;align-items:center}
 .statline{font-size:14px;font-weight:750}.count{color:var(--green-dark);font-weight:800}
 .track{height:9px;background:#e8eae4;border-radius:20px;overflow:hidden;margin:13px 0 9px}
@@ -26,7 +29,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .section{font-size:15px;font-weight:800;margin-bottom:12px}
 .addrow{display:flex;gap:9px}
 .addrow input{min-width:0;flex:1;border:1px solid var(--line);border-radius:13px;padding:14px;background:#fffefa;font-size:16px;outline:none;color:var(--ink)}
-.addrow input:focus,.login-input:focus{border-color:var(--green)}
+.addrow input:focus{border-color:var(--green)}
 .add{width:50px;border-radius:14px;background:var(--green);color:white;font-size:27px}
 .listhead{font-size:15px;font-weight:800;margin:23px 2px 12px}
 .pill{font-size:11px;background:var(--sand);color:#776f62;border-radius:30px;padding:6px 10px;font-weight:700}
@@ -41,226 +44,94 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .name{font-size:14px;font-weight:750;overflow-wrap:anywhere;display:block;margin:2px 0 7px}
 .done .name{color:#986467;text-decoration:line-through}
 .meta{font-size:10px;color:var(--muted);line-height:1.65;display:flex;flex-direction:column;gap:2px}
-.meta span{display:block}.done .meta{color:#9c7475}
+.meta span{display:block}
+.done .meta{color:#9c7475}
 .status{display:inline-block;font-size:10px;padding:5px 8px;border-radius:30px;background:var(--sage);color:var(--green-dark);font-weight:750;margin-top:7px}
 .done .status{background:#ebcdca;color:#925e61}
 .actions{display:flex;gap:4px;align-items:center}
 .edit,.del{background:transparent;color:#8a938b;font-size:17px;padding:4px 5px;border-radius:8px}
+.edit:active,.del:active{background:#e8ebe5}
 .del{font-size:21px;color:#b18b89}
 .empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px;background:var(--paper);border-radius:16px}
 .clear{width:100%;margin-top:10px;padding:13px;border:1px solid #e3d6d3;border-radius:13px;background:transparent;color:#a16f70;font-weight:750}
 .foot{text-align:center;color:#9ba39b;font-size:11px;margin:22px 0 5px}
-.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#3f5147;color:white;padding:11px 16px;border-radius:30px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;z-index:20}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#3f5147;color:white;padding:11px 16px;border-radius:30px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 .toast.show{opacity:1}
-.login-wrap{max-width:440px;margin:7vh auto 0}
-.login-card{background:var(--paper);border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
-.login-card h2{margin:0 0 8px;font-size:22px}.login-card p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5}
-.login-input{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fffefa;font-size:16px;margin:6px 0 12px;outline:none}
-.login-label{font-size:12px;font-weight:750;color:#667168}
-.login-btn{width:100%;padding:14px;border-radius:13px;background:var(--green);color:#fff;font-weight:800;margin-top:5px}
-.secondary-btn{background:transparent;color:var(--green-dark);font-weight:750;padding:12px;width:100%;margin-top:7px}
-.top-actions{display:flex;align-items:center;gap:10px}
-.logout{background:#e5e9e2;color:#637166;padding:9px 12px;border-radius:12px;font-size:11px;font-weight:750}
-.userline{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-#app{display:none}#login{display:none}
 @media(min-width:600px){body{padding-top:30px}.title{font-size:34px}.item{padding:15px}}
 </style>
 </head>
 <body>
-<section id="login" class="login-wrap">
-  <div class="login-card">
-    <div class="eyebrow">ORTAK ALIŞVERİŞ LİSTENİZ</div>
-    <h2>Alışverişim 🛒</h2>
-    <p>Devam etmek için hesabınızın e-posta adresi ve şifresiyle giriş yapın.</p>
-    <form id="loginForm">
-      <label class="login-label" for="email">E-posta</label>
-      <input class="login-input" id="email" type="email" autocomplete="username" placeholder="E-posta adresiniz" required>
-      <label class="login-label" for="password">Şifre</label>
-      <input class="login-input" id="password" type="password" autocomplete="current-password" placeholder="Şifreniz" required>
-      <button class="login-btn" id="loginButton" type="submit">Giriş yap</button>
-    </form>
-    <button class="secondary-btn" id="forgotButton" type="button">Şifremi unuttum</button>
-    <div class="foot">Yalnızca izin verilen hesaplar erişebilir.</div>
-  </div>
-</section>
-
-<main id="app">
 <header>
-  <div>
-    <div class="eyebrow">ORTAK ALIŞVERİŞ LİSTENİZ</div>
-    <div class="title">Alışverişim 🛒</div>
-    <div class="sub">Alışverişini kolayca takip et.</div>
-    <div class="userline" id="userLine"></div>
-  </div>
-  <div class="top-actions"><button class="logout" id="logoutButton">Çıkış</button><div class="basket">🛍️</div></div>
+ <div><div class="eyebrow">KİŞİSEL ALIŞVERİŞ LİSTEN</div><div class="title">Alışverişim 🛒</div><div class="sub">Alışverişini kolayca takip et.</div></div>
+ <div class="basket">🛍️</div>
 </header>
 <section class="card">
-  <div class="statline"><span>Alışveriş durumu</span><span class="count" id="count">0/0</span></div>
-  <div class="track"><div class="bar" id="bar"></div></div>
-  <div class="smallline"><span id="remaining">0 ürün alınacak</span><span id="percent">0% tamamlandı</span></div>
+ <div class="statline"><span>Alışveriş durumu</span><span class="count" id="count">0/0</span></div>
+ <div class="track"><div class="bar" id="bar"></div></div>
+ <div class="smallline"><span id="remaining">0 ürün alınacak</span><span id="percent">0% tamamlandı</span></div>
 </section>
 <section class="card">
-  <div class="section">Yeni ürün ekle</div>
-  <form class="addrow" id="form"><input id="entry" placeholder="Örn. Domates, ekmek..." autocomplete="off" maxlength="100"><button class="add" aria-label="Ürün ekle">+</button></form>
+ <div class="section">Yeni ürün ekle</div>
+ <form class="addrow" id="form"><input id="entry" placeholder="Örn. Domates, ekmek..." autocomplete="off" maxlength="100"><button class="add" aria-label="Ürün ekle">+</button></form>
 </section>
 <div class="listhead"><span>Alışveriş listem</span><span class="pill" id="total">0 ürün</span></div>
 <nav class="tabs"><button class="tab active" data-filter="all">Tümü</button><button class="tab" data-filter="todo">Alınacaklar</button><button class="tab" data-filter="done">Alındı</button></nav>
-<main id="items"><div class="empty">Liste yükleniyor…</div></main>
+<main id="items"></main>
 <button class="clear" id="clear" hidden>✓ Alınanları temizle</button>
-<div class="foot">Alışverişim · Ortak ve güncel liste</div>
-</main>
+<div class="foot">Alışverişim · Düzenli ve kolay alışveriş</div>
 <div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://bwwjjakpzxfpehcixbko.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_AVRd1SwnYqO5kXUg2_ni2A_5a8QUJGl';
-const TABLE = 'shopping_items';
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
-      storage: window.localStorage
-    }
-  }
-);
-let items = [], currentUser = null, filter = 'all', toastTimer, refreshTimer, channel;
-
-const $ = id => document.getElementById(id);
+const KEY='alisverisim_items_v1';
+let items=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[]}catch(e){items=[]}
+let filter='all',toastTimer;
+const $=id=>document.getElementById(id);
 function stamp(value){
-  if(!value) return 'Tarih bilgisi yok';
-  const d = new Date(value);
-  if(Number.isNaN(d.getTime())) return 'Tarih bilgisi yok';
-  return new Intl.DateTimeFormat('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);
+ if(!value)return 'Tarih bilgisi yok';
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return 'Tarih bilgisi yok';
+ return new Intl.DateTimeFormat('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);
 }
-function notify(msg){
-  $('toast').textContent = msg;
-  $('toast').classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>$('toast').classList.remove('show'),2200);
-}
-function showLogin(){
-  $('login').style.display='block'; $('app').style.display='none';
-  if(refreshTimer) clearInterval(refreshTimer);
-  if(channel){client.removeChannel(channel);channel=null;}
-}
-function showApp(){
-  $('login').style.display='none'; $('app').style.display='block';
-  $('userLine').textContent=currentUser?.email || '';
-}
-function fromRow(row){
-  return {id:row.id,name:row.name,done:!!row.is_bought,createdAt:row.created_at,boughtAt:row.bought_at};
-}
-async function loadItems(silent=false){
-  if(!currentUser) return;
-  const {data,error}=await client.from(TABLE).select('id,name,quantity,is_bought,created_by,created_at,bought_at').order('created_at',{ascending:false});
-  if(error){if(!silent) notify('Liste yüklenemedi: '+error.message);return;}
-  items=(data||[]).map(fromRow);
-  render();
-}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
 function render(){
-  const bought=items.filter(x=>x.done).length,total=items.length,pct=total?Math.round(bought/total*100):0;
-  $('count').textContent=`${bought}/${total}`;$('bar').style.width=pct+'%';
-  $('remaining').textContent=`${total-bought} ürün alınacak`;$('percent').textContent=pct+'% tamamlandı';$('total').textContent=total+' ürün';
-  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
-  const shown=items.filter(x=>filter==='all'||(filter==='todo'&&!x.done)||(filter==='done'&&x.done));
-  $('items').innerHTML='';
-  if(!shown.length){$('items').innerHTML='<div class="empty">Bu bölümde henüz ürün yok.</div>';}
-  shown.forEach(x=>{
-    const el=document.createElement('div');el.className='item'+(x.done?' done':'');
-    const check=document.createElement('button');check.className='check';check.textContent=x.done?'✓':'';
-    check.setAttribute('aria-label',x.done?'Alınmadı olarak işaretle':'Alındı olarak işaretle');
-    check.onclick=()=>toggleBought(x);
-    const content=document.createElement('div');content.className='content';
-    const name=document.createElement('span');name.className='name';name.textContent=x.name;
-    const meta=document.createElement('div');meta.className='meta';
-    const created=document.createElement('span');created.textContent='＋ Eklendi: '+stamp(x.createdAt);meta.append(created);
-    if(x.done&&x.boughtAt){const boughtAt=document.createElement('span');boughtAt.textContent='✓ Alındı: '+stamp(x.boughtAt);meta.append(boughtAt);}
-    const status=document.createElement('span');status.className='status';status.textContent=x.done?'Alındı':'Alınacak';
-    content.append(name,meta,status);
-    const actions=document.createElement('div');actions.className='actions';
-    const edit=document.createElement('button');edit.className='edit';edit.textContent='✎';edit.title='Ürünü düzenle';
-    edit.onclick=()=>editItem(x);
-    const del=document.createElement('button');del.className='del';del.textContent='×';del.title='Ürünü sil';
-    del.onclick=()=>deleteItem(x);
-    actions.append(edit,del);el.append(check,content,actions);$('items').append(el);
-  });
-  $('clear').hidden=!bought;
+ const bought=items.filter(x=>x.done).length,total=items.length,pct=total?Math.round(bought/total*100):0;
+ $('count').textContent=`${bought}/${total}`;$('bar').style.width=pct+'%';
+ $('remaining').textContent=`${total-bought} ürün alınacak`;$('percent').textContent=pct+'% tamamlandı';$('total').textContent=total+' ürün';
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+ const shown=items.filter(x=>filter==='all'||(filter==='todo'&&!x.done)||(filter==='done'&&x.done));
+ $('items').innerHTML='';
+ if(!shown.length){$('items').innerHTML='<div class="empty">Bu bölümde henüz ürün yok.</div>'}
+ shown.forEach(x=>{
+  const el=document.createElement('div');el.className='item'+(x.done?' done':'');
+  const check=document.createElement('button');check.className='check';check.textContent=x.done?'✓':'';check.setAttribute('aria-label',x.done?'Alınmadı olarak işaretle':'Alındı olarak işaretle');
+  check.onclick=()=>{const now=new Date().toISOString();items=items.map(y=>y.id===x.id?{...y,done:!y.done,boughtAt:!y.done?now:null}:y);save();notify(!x.done?'Alındı tarihi kaydedildi':'Ürün tekrar alınacaklara taşındı')};
+  const content=document.createElement('div');content.className='content';
+  const name=document.createElement('span');name.className='name';name.textContent=x.name;
+  const meta=document.createElement('div');meta.className='meta';
+  const created=document.createElement('span');created.textContent='＋ Eklendi: '+stamp(x.createdAt||x.created);
+  meta.append(created);
+  if(x.done&&x.boughtAt){const boughtAt=document.createElement('span');boughtAt.textContent='✓ Alındı: '+stamp(x.boughtAt);meta.append(boughtAt)}
+  const status=document.createElement('span');status.className='status';status.textContent=x.done?'Alındı':'Alınacak';
+  content.append(name,meta,status);
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=document.createElement('button');edit.className='edit';edit.textContent='✎';edit.title='Ürünü düzenle';edit.setAttribute('aria-label','Ürünü düzenle');
+  edit.onclick=()=>{const v=prompt('Ürün adını düzenle:',x.name);if(v&&v.trim()){items=items.map(y=>y.id===x.id?{...y,name:v.trim()}:y);save();notify('Ürün güncellendi')}};
+  const del=document.createElement('button');del.className='del';del.textContent='×';del.title='Ürünü sil';del.setAttribute('aria-label','Ürünü sil');
+  del.onclick=()=>{if(confirm('"'+x.name+'" listeden silinsin mi?')){items=items.filter(y=>y.id!==x.id);save();notify('Ürün silindi')}};
+  actions.append(edit,del);el.append(check,content,actions);$('items').append(el);
+ });
+ $('clear').hidden=!bought;
 }
-async function toggleBought(item){
-  const next=!item.done, now=next?new Date().toISOString():null;
-  const {error}=await client.from(TABLE).update({is_bought:next,bought_at:now}).eq('id',item.id);
-  if(error){notify('Güncellenemedi: '+error.message);return;}
-  await loadItems(true);notify(next?'Alındı tarihi kaydedildi':'Ürün tekrar alınacaklara taşındı');
-}
-async function editItem(item){
-  const value=prompt('Ürün adını düzenle:',item.name);
-  if(!value||!value.trim())return;
-  const {error}=await client.from(TABLE).update({name:value.trim()}).eq('id',item.id);
-  if(error){notify('Düzenlenemedi: '+error.message);return;}
-  await loadItems(true);notify('Ürün güncellendi');
-}
-async function deleteItem(item){
-  if(!confirm('"'+item.name+'" listeden silinsin mi?'))return;
-  const {error}=await client.from(TABLE).delete().eq('id',item.id);
-  if(error){notify('Silinemedi: '+error.message);return;}
-  await loadItems(true);notify('Ürün silindi');
-}
-$('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const email=$('email').value.trim(),password=$('password').value;
-  $('loginButton').disabled=true;$('loginButton').textContent='Giriş yapılıyor…';
-  const {data,error}=await client.auth.signInWithPassword({email,password});
-  $('loginButton').disabled=false;$('loginButton').textContent='Giriş yap';
-  if(error){notify('Giriş yapılamadı. E-posta veya şifreyi kontrol edin.');return;}
-  currentUser=data.user;await startApp();
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('entry').value.trim();if(!name)return;
+ if(items.some(x=>x.name.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr')&&!x.done)){notify('Bu ürün zaten listede.');return}
+ items.unshift({id:Date.now()+Math.random(),name,done:false,createdAt:new Date().toISOString(),boughtAt:null});
+ $('entry').value='';filter='all';save();$('entry').blur();notify('Ürün ve eklenme saati kaydedildi');
 });
-$('forgotButton').onclick=async()=>{
-  const email=$('email').value.trim();
-  if(!email){notify('Önce e-posta adresinizi yazın.');return;}
-  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.href});
-  notify(error?'Şifre sıfırlama e-postası gönderilemedi.':'Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.');
-};
-$('logoutButton').onclick=async()=>{
-  await client.auth.signOut();currentUser=null;items=[];showLogin();notify('Çıkış yapıldı.');
-};
-$('form').addEventListener('submit',async e=>{
-  e.preventDefault();const name=$('entry').value.trim();if(!name)return;
-  if(items.some(x=>x.name.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr')&&!x.done)){notify('Bu ürün zaten listede.');return;}
-  const {error}=await client.from(TABLE).insert({
-    name,quantity:'1',is_bought:false,created_by:currentUser.id,created_at:new Date().toISOString(),bought_at:null
-  });
-  if(error){notify('Ürün eklenemedi: '+error.message);return;}
-  $('entry').value='';filter='all';await loadItems(true);$('entry').blur();notify('Ürün ve eklenme saati kaydedildi.');
-});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render();});
-$('clear').onclick=async()=>{
-  const ids=items.filter(x=>x.done).map(x=>x.id);if(!ids.length)return;
-  if(!confirm(`${ids.length} alınmış ürün listeden silinsin mi?`))return;
-  const {error}=await client.from(TABLE).delete().in('id',ids);
-  if(error){notify('Temizlenemedi: '+error.message);return;}
-  await loadItems(true);notify('Alınan ürünler temizlendi.');
-};
-async function startApp(){
-  if(!currentUser)return;
-  showApp();
-  await loadItems();
-  if(channel)client.removeChannel(channel);
-  channel=client.channel('shared-shopping-items')
-    .on('postgres_changes',{event:'*',schema:'public',table:TABLE},()=>loadItems(true))
-    .subscribe();
-  if(refreshTimer)clearInterval(refreshTimer);
-  refreshTimer=setInterval(()=>loadItems(true),5000);
-}
-(async()=>{
-  const {data:{session}}=await client.auth.getSession();
-  if(session?.user){currentUser=session.user;await startApp();}
-  else showLogin();
-})();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+$('clear').onclick=()=>{const n=items.filter(x=>x.done).length;if(n&&confirm(`${n} alınmış ürün listeden silinsin mi?`)){items=items.filter(x=>!x.done);save();notify('Alınan ürünler temizlendi')}};
+render();
 </script>
 </body>
 </html>
