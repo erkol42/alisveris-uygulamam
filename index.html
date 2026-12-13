@@ -322,5 +322,20 @@ async function startApp(){
   else showLogin();
 })();
 </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register(
+        '/alisveris-uygulamam/sw.js',
+        { scope: '/alisveris-uygulamam/' }
+      );
+      console.log('Bildirim sistemi hazır.');
+    } catch (error) {
+      console.error('Bildirim sistemi kurulamadı:', error);
+    }
+  });
+}
+</script>
 </body>
 </html>
