@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9eee8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
 <title>Erkol’s Family</title>
@@ -12,12 +14,12 @@
 :root{--bg:#eef1ec;--paper:#fbfaf6;--ink:#343d39;--muted:#858e87;--green:#718b7c;--green-dark:#526f60;--sage:#e2ebe3;--rose:#c77d80;--rose-bg:#f5e5e3;--sand:#e9e1d3;--line:#e7e8e1;--shadow:0 8px 24px rgba(56,69,59,.07)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(env(safe-area-inset-top) + 18px) 15px calc(env(safe-area-inset-bottom) + 28px);max-width:680px;margin-inline:auto}
-button,input{font:inherit}button{border:0;cursor:pointer}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 19px}
+button,input,textarea{font:inherit}button{border:0;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 19px;gap:8px}
 .eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:800}
 .title{font-size:30px;font-weight:850;letter-spacing:-1px;margin:5px 0}
 .sub{font-size:13px;color:var(--muted)}
-.basket{width:53px;height:53px;border-radius:18px;background:var(--sage);display:grid;place-items:center;font-size:26px}
+.basket{width:48px;height:48px;flex:0 0 48px;border-radius:17px;background:var(--sage);display:grid;place-items:center;font-size:25px}
 .card{background:var(--paper);border:1px solid #fff;border-radius:20px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
 .statline,.smallline,.listhead{display:flex;justify-content:space-between;align-items:center}
 .statline{font-size:14px;font-weight:750}.count{color:var(--green-dark);font-weight:800}
@@ -39,7 +41,6 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .check{width:25px;height:25px;border:1.7px solid #b8c2b9;border-radius:8px;display:grid;place-items:center;flex-shrink:0;color:white;font-weight:900;background:transparent;margin-top:1px}
 .done .check{background:var(--rose);border-color:var(--rose)}
 .content{flex:1;min-width:0}
-@media(max-width:390px){.item{gap:7px;padding:11px 9px}.action-icon{width:30px;height:30px;font-size:17px}.actions{gap:2px}.edit{display:none}}
 .name{font-size:14px;font-weight:750;overflow-wrap:anywhere;display:block;margin:2px 0 7px}
 .done .name{color:#986467;text-decoration:line-through}
 .meta{font-size:10px;color:var(--muted);line-height:1.65;display:flex;flex-direction:column;gap:2px}
@@ -52,6 +53,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .action-icon.has-data::after{content:"✓";position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--green-dark);border:1px solid var(--green-dark);font-size:9px;font-weight:900;line-height:1}
 .edit,.del{background:transparent;color:#8a938b;font-size:17px;padding:4px 5px;border-radius:8px}
 .del{font-size:21px;color:#b18b89}
+.urgent{width:34px;height:34px;border-radius:50%;background:#e8eee9;color:#52685b;font-size:18px;flex:0 0 34px;padding:0}
+.urgent.on{background:#d9534f;color:white}
 .sheet-backdrop{position:fixed;inset:0;background:rgba(35,45,38,.28);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
 .sheet-backdrop.open{display:flex}
 .sheet{width:100%;max-width:620px;background:var(--paper);border:1px solid #fff;border-radius:24px;padding:19px;box-shadow:0 12px 40px rgba(30,45,35,.2);max-height:78vh;overflow:auto}
@@ -64,12 +67,12 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .sheet-primary{background:var(--green-dark);color:white}.sheet-danger{background:var(--rose-bg);color:#b34e50}.sheet-secondary{background:var(--sage);color:var(--green-dark)}
 .price-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
 .price-row{display:flex;justify-content:space-between;align-items:center;background:#f5f5ef;border-radius:12px;padding:11px}
-.price-value{font-weight:850}.price-date{font-size:11px;color:var(--muted);margin-top:3px}.audit-line{font-size:11px;color:var(--green-dark);margin:0 0 10px}.price-by{font-size:10px;color:var(--green-dark);margin-top:3px}
+.price-value{font-weight:850}.price-date{font-size:11px;color:var(--muted);margin-top:3px}.price-by{font-size:10px;color:var(--green-dark);margin-top:3px}
 .price-delete{background:var(--rose-bg);color:#b34e50;border-radius:50%;width:32px;height:32px;font-size:17px}
 .empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px;background:var(--paper);border-radius:16px}
 .clear{width:100%;margin-top:10px;padding:13px;border:1px solid #e3d6d3;border-radius:13px;background:transparent;color:#a16f70;font-weight:750}
 .foot{text-align:center;color:#9ba39b;font-size:11px;margin:22px 0 5px}
-.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#3f5147;color:white;padding:11px 16px;border-radius:30px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;z-index:20}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#3f5147;color:white;padding:11px 16px;border-radius:30px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;white-space:normal;text-align:center;max-width:90%;z-index:50}
 .toast.show{opacity:1}
 .login-wrap{max-width:440px;margin:7vh auto 0}
 .login-card{background:var(--paper);border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
@@ -78,10 +81,11 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .login-label{font-size:12px;font-weight:750;color:#667168}
 .login-btn{width:100%;padding:14px;border-radius:13px;background:var(--green);color:#fff;font-weight:800;margin-top:5px}
 .secondary-btn{background:transparent;color:var(--green-dark);font-weight:750;padding:12px;width:100%;margin-top:7px}
-.top-actions{display:flex;align-items:center;gap:10px}
-.logout{background:#e5e9e2;color:#637166;padding:9px 12px;border-radius:12px;font-size:11px;font-weight:750}
+.top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.logout{background:#e5e9e2;color:#637166;padding:9px 10px;border-radius:12px;font-size:11px;font-weight:750}
 .userline{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-#app{display:none}#login{display:none}
+#app,#login{display:none}
+@media(max-width:390px){.item{gap:7px;padding:11px 9px}.action-icon{width:30px;height:30px;font-size:17px}.actions{gap:2px}.edit{display:none}.urgent{width:30px;height:30px;flex-basis:30px}}
 @media(min-width:600px){body{padding-top:30px}.title{font-size:34px}.item{padding:15px}}
 </style>
 </head>
@@ -103,7 +107,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
   </div>
 </section>
 
-<main id="app">
+<div id="app">
 <header>
   <div>
     <div class="eyebrow">ORTAK ALIŞVERİŞ LİSTENİZ</div>
@@ -111,7 +115,11 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
     <div class="sub">Alışverişini kolayca takip et.</div>
     <div class="userline" id="userLine"></div>
   </div>
-  <div class="top-actions"><button class="logout" id="logoutButton">Çıkış</button><button class="logout" id="enableNotifications">🔔 Bildirimleri Aç</button><div class="basket">🛍️</div></div>
+  <div class="top-actions">
+    <button class="logout" id="logoutButton" type="button">Çıkış</button>
+    <button class="logout" id="enableNotifications" type="button">🔔 Bildirimleri Aç</button>
+    <div class="basket">🛍️</div>
+  </div>
 </header>
 <section class="card">
   <div class="statline"><span>Alışveriş durumu</span><span class="count" id="count">0/0</span></div>
@@ -120,162 +128,258 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 </section>
 <section class="card">
   <div class="section">Yeni ürün ekle</div>
-  <form class="addrow" id="form"><input id="entry" placeholder="Örn. Domates, ekmek..." autocomplete="off" maxlength="100"><button class="add" aria-label="Ürün ekle">+</button></form>
+  <form class="addrow" id="form"><input id="entry" placeholder="Örn. Domates, ekmek..." autocomplete="off" maxlength="100"><button class="add" aria-label="Ürün ekle" type="submit">+</button></form>
 </section>
 <div class="listhead"><span>Alışveriş listem</span><span class="pill" id="total">0 ürün</span></div>
-<nav class="tabs"><button class="tab" data-filter="all">Tümü</button><button class="tab active" data-filter="todo">Alınacaklar</button><button class="tab" data-filter="done">Alındı</button></nav>
+<nav class="tabs"><button class="tab" data-filter="all" type="button">Tümü</button><button class="tab active" data-filter="todo" type="button">Alınacaklar</button><button class="tab" data-filter="done" type="button">Alındı</button></nav>
 <div id="items"><div class="empty">Liste yükleniyor…</div></div>
-<button class="clear" id="clear" hidden>✓ Alınanları temizle</button>
+<button class="clear" id="clear" type="button" hidden>✓ Alınanları temizle</button>
 <div class="foot">Alışverişim · Ortak ve güncel liste</div>
-</main>
-<div class="toast" id="toast"></div>
-<div class="sheet-backdrop" id="noteSheet" role="dialog" aria-modal="true" aria-labelledby="noteTitle"><section class="sheet"><div class="sheet-head"><span id="noteTitle">❕ Not Detayı</span><button class="sheet-close" data-close="noteSheet">×</button></div><div class="audit-line" id="noteAudit"></div><textarea id="noteInput" placeholder="Bu ürünle ilgili notunu yaz..."></textarea><div class="sheet-actions"><button class="sheet-danger" id="deleteNote">Notu Sil</button><button class="sheet-primary" id="saveNote">Notu Kaydet</button></div></section></div>
-<div class="sheet-backdrop" id="priceSheet" role="dialog" aria-modal="true" aria-labelledby="priceTitle"><section class="sheet"><div class="sheet-head"><span id="priceTitle">₺ Fiyat Geçmişi</span><button class="sheet-close" data-close="priceSheet">×</button></div><div class="price-list" id="priceList"></div><label class="login-label" for="priceInput">Yeni fiyat (₺)</label><input id="priceInput" inputmode="decimal" placeholder="Örn. 59,90"><div class="sheet-actions"><button class="sheet-primary" id="addPrice">+ Fiyat Ekle</button></div></section></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet-backdrop" id="noteSheet" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+  <section class="sheet"><div class="sheet-head"><span id="noteTitle">❕ Not Detayı</span><button class="sheet-close" data-close="noteSheet" type="button">×</button></div>
+  <div class="audit-line" id="noteAudit"></div><textarea id="noteInput" placeholder="Bu ürünle ilgili notunu yaz..."></textarea>
+  <div class="sheet-actions"><button class="sheet-danger" id="deleteNote" type="button">Notu Sil</button><button class="sheet-primary" id="saveNote" type="button">Notu Kaydet</button></div></section>
+</div>
+<div class="sheet-backdrop" id="priceSheet" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+  <section class="sheet"><div class="sheet-head"><span id="priceTitle">₺ Fiyat Geçmişi</span><button class="sheet-close" data-close="priceSheet" type="button">×</button></div>
+  <div class="price-list" id="priceList"></div><label class="login-label" for="priceInput">Yeni fiyat (₺)</label><input id="priceInput" inputmode="decimal" placeholder="Örn. 59,90">
+  <div class="sheet-actions"><button class="sheet-primary" id="addPrice" type="button">+ Fiyat Ekle</button></div></section>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+'use strict';
 const SUPABASE_URL = 'https://bwwjjakpzxfpehcixbko.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_AVRd1SwnYqO5kXUg2_ni2A_5a8QUJGl';
 const TABLE = 'shopping_items';
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
-let items = [], currentUser = null, filter = 'todo', toastTimer, refreshTimer, channel, activeItem = null;
+const VAPID_PUBLIC_KEY = 'BLPuzt53jAyxyffMYLqUyenmWsTdUYA51VaSnmHc1vSN63bBXpxdtZJ7d1VOfAs7qwG3k02yzvCLKssQ3tJkvkQ';
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
+});
+let items=[],currentUser=null,filter='todo',toastTimer=null,refreshTimer=null,channel=null,activeItem=null,serviceWorkerRegistration=null;
 
 const $ = id => document.getElementById(id);
 function stamp(value){
-  if(!value) return 'Tarih bilgisi yok';
-  const d = new Date(value);
-  if(Number.isNaN(d.getTime())) return 'Tarih bilgisi yok';
+  if(!value)return 'Tarih bilgisi yok';
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime()))return 'Tarih bilgisi yok';
   return new Intl.DateTimeFormat('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);
 }
-function notify(msg){
-  $('toast').textContent = msg;
+function notify(message){
+  $('toast').textContent=message;
   $('toast').classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>$('toast').classList.remove('show'),2200);
+  toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800);
 }
 function displayName(email){
   const e=(email||'').toLowerCase();
-  if(e==='besiktas8339@gmail.com') return 'Elmas';
-  if(e==='muhammet.erkol.42@gmail.com') return 'Muhammet';
+  if(e==='besiktas8339@gmail.com')return 'Elmas';
+  if(e==='muhammet.erkol.42@gmail.com')return 'Muhammet';
   return email||'Bilinmiyor';
 }
-  function showLogin(){
-  $('login').style.display='block'; $('app').style.display='none';
-  if(refreshTimer) clearInterval(refreshTimer);
+function showLogin(){
+  $('login').style.display='block';
+  $('app').style.display='none';
+  if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}
   if(channel){client.removeChannel(channel);channel=null;}
 }
 function showApp(){
-  $('login').style.display='none'; $('app').style.display='block';
-  $('userLine').textContent=currentUser?.email || '';
+  $('login').style.display='none';
+  $('app').style.display='block';
+  $('userLine').textContent=currentUser?.email||'';
 }
 function fromRow(row){
-  return {id:row.id,name:row.name,done:!!row.is_bought,urgent:!!row.is_urgent,createdAt:row.created_at,createdByEmail:row.created_by_email||'',boughtAt:row.bought_at,note:row.note||'',noteBy:row.note_by||'',noteUpdatedAt:row.note_updated_at||null,prices:Array.isArray(row.price_history)?row.price_history:[]};
+  return {
+    id:row.id,name:row.name,done:!!row.is_bought,urgent:!!row.is_urgent,
+    createdAt:row.created_at,createdByEmail:row.created_by_email||'',
+    boughtAt:row.bought_at,note:row.note||'',noteBy:row.note_by||'',
+    noteUpdatedAt:row.note_updated_at||null,
+    prices:Array.isArray(row.price_history)?row.price_history:[]
+  };
 }
 async function loadItems(silent=false){
-  if(!currentUser) return;
-  const {data,error}=await client.from(TABLE).select('id,name,quantity,is_bought,is_urgent,created_by,created_by_email,created_at,bought_at,note,note_by,note_updated_at,price_history').order('created_at',{ascending:false});
-  if(error){if(!silent) notify('Liste yüklenemedi: '+error.message);return;}
+  if(!currentUser)return;
+  const {data,error}=await client.from(TABLE)
+    .select('id,name,quantity,is_bought,is_urgent,created_by,created_by_email,created_at,bought_at,note,note_by,note_updated_at,price_history')
+    .order('created_at',{ascending:false});
+  if(error){if(!silent)notify('Liste yüklenemedi: '+error.message);console.error('loadItems:',error);return;}
   items=(data||[]).map(fromRow);
   render();
 }
 function render(){
   const bought=items.filter(x=>x.done).length,total=items.length,pct=total?Math.round(bought/total*100):0;
-  $('count').textContent=`${bought}/${total}`;$('bar').style.width=pct+'%';
-  $('remaining').textContent=`${total-bought} ürün alınacak`;$('percent').textContent=pct+'% tamamlandı';$('total').textContent=total+' ürün';
+  $('count').textContent=`${bought}/${total}`;
+  $('bar').style.width=pct+'%';
+  $('remaining').textContent=`${total-bought} ürün alınacak`;
+  $('percent').textContent=pct+'% tamamlandı';
+  $('total').textContent=total+' ürün';
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
   const shown=items.filter(x=>filter==='all'||(filter==='todo'&&!x.done)||(filter==='done'&&x.done));
-  $('items').innerHTML='';
-  if(!shown.length){$('items').innerHTML='<div class="empty">Bu bölümde henüz ürün yok.</div>';}
-  shown.forEach(x=>{
-    const el=document.createElement('div');el.className='item'+(x.done?' done':'');
-    const check=document.createElement('button');check.className='check';check.textContent=x.done?'✓':'';
-    check.setAttribute('aria-label',x.done?'Alınmadı olarak işaretle':'Alındı olarak işaretle');
-    check.onclick=()=>toggleBought(x);
+  $('items').replaceChildren();
+  if(!shown.length){
+    const empty=document.createElement('div');empty.className='empty';empty.textContent='Bu bölümde henüz ürün yok.';$('items').append(empty);
+  }
+  shown.forEach(item=>{
+    const el=document.createElement('div');el.className='item'+(item.done?' done':'');
+    const check=document.createElement('button');check.type='button';check.className='check';check.textContent=item.done?'✓':'';
+    check.setAttribute('aria-label',item.done?'Alınmadı olarak işaretle':'Alındı olarak işaretle');
+    check.onclick=()=>toggleBought(item);
     const content=document.createElement('div');content.className='content';
-    const name=document.createElement('span');name.className='name';name.textContent=x.name;
+    const name=document.createElement('span');name.className='name';name.textContent=item.name;
     const meta=document.createElement('div');meta.className='meta';
-    const created=document.createElement('span');
-created.textContent='＋ Eklendi: '+stamp(x.createdAt);
-const addedBy=document.createElement('span');
-addedBy.textContent='👤 Ekleyen: '+displayName(x.createdByEmail);
-meta.append(created,addedBy);
-    const urgent=document.createElement('button');
-urgent.textContent='⏰';
-    urgent.style.setProperty('background',x.urgent?'#d9534f':'#e8eee9','important');
-urgent.style.setProperty('width','38px','important');
-urgent.style.setProperty('min-width','38px','important');
-urgent.style.setProperty('max-width','38px','important');
-urgent.style.setProperty('height','38px','important');
-urgent.style.setProperty('padding','0','important');
-urgent.style.setProperty('margin','8px 0 0','important');
-urgent.style.border='0';
-urgent.style.borderRadius='50%';
-urgent.style.display='inline-flex';
-urgent.style.alignItems='center';
-urgent.style.justifyContent='center';
-urgent.style.alignSelf='flex-start';
-urgent.style.flex='0 0 38px';
-urgent.style.fontSize='20px';
-urgent.style.lineHeight='1';
-urgent.style.color=x.urgent?'white':'#52685b';
-urgent.title='Acil olarak işaretle';
-urgent.onclick=async()=>{
-  const {error}=await client.from(TABLE).update({is_urgent:!x.urgent}).eq('id',x.id);
-  if(error){notify('Acil durumu değiştirilemedi.');return;}
-  await loadItems(true);
-};
-meta.append(urgent);
-    if(x.done&&x.boughtAt){const boughtAt=document.createElement('span');boughtAt.textContent='✓ Alındı: '+stamp(x.boughtAt);meta.append(boughtAt);}
-    const status=document.createElement('span');status.className='status';status.textContent=x.done?'Alındı':'Alınacak';
+    const created=document.createElement('span');created.textContent='＋ Eklendi: '+stamp(item.createdAt);
+    const addedBy=document.createElement('span');addedBy.textContent='👤 Ekleyen: '+displayName(item.createdByEmail);
+    meta.append(created,addedBy);
+    if(item.done&&item.boughtAt){
+      const boughtAt=document.createElement('span');boughtAt.textContent='✓ Alındı: '+stamp(item.boughtAt);meta.append(boughtAt);
+    }
+    const urgent=document.createElement('button');urgent.type='button';urgent.className='urgent'+(item.urgent?' on':'');urgent.textContent='⏰';
+    urgent.title=item.urgent?'Acil işaretini kaldır':'Acil olarak işaretle';
+    urgent.setAttribute('aria-label',urgent.title);
+    urgent.onclick=()=>toggleUrgent(item);
+    meta.append(urgent);
+    const status=document.createElement('span');status.className='status';status.textContent=item.done?'Alındı':'Alınacak';
     content.append(name,meta,status);
     const actions=document.createElement('div');actions.className='actions';
-    const note=document.createElement('button');note.className='action-icon';note.textContent='!';note.title=x.note?'Not var · Notu aç':'Not ekle';note.setAttribute('aria-label',x.note?'Bu üründe not var; notu aç':'Ürün notu ekle');
-    if(x.note)note.classList.add('has-data');note.onclick=()=>openNote(x);
-    const price=document.createElement('button');price.className='action-icon';price.textContent='₺';const hasPrice=Array.isArray(x.prices)&&x.prices.length>0;price.title=hasPrice?'Fiyat kaydı var · Fiyat geçmişini aç':'Fiyat ekle';price.setAttribute('aria-label',hasPrice?'Bu ürünün fiyat kaydı var; fiyat geçmişini aç':'Fiyat geçmişi ekle');if(hasPrice)price.classList.add('has-data');price.onclick=()=>openPrices(x);
-    const edit=document.createElement('button');edit.className='edit';edit.textContent='✎';edit.title='Ürünü düzenle';edit.onclick=()=>editItem(x);
-    const del=document.createElement('button');del.className='del';del.textContent='×';del.title='Ürünü sil';del.onclick=()=>deleteItem(x);
+    const note=document.createElement('button');note.type='button';note.className='action-icon';note.textContent='!';note.title=item.note?'Not var · Notu aç':'Not ekle';
+    note.setAttribute('aria-label',note.title);if(item.note)note.classList.add('has-data');note.onclick=()=>openNote(item);
+    const price=document.createElement('button');price.type='button';price.className='action-icon';price.textContent='₺';
+    const hasPrice=item.prices.length>0;price.title=hasPrice?'Fiyat kaydı var · Fiyat geçmişini aç':'Fiyat ekle';
+    price.setAttribute('aria-label',price.title);if(hasPrice)price.classList.add('has-data');price.onclick=()=>openPrices(item);
+    const edit=document.createElement('button');edit.type='button';edit.className='edit';edit.textContent='✎';edit.title='Ürünü düzenle';edit.onclick=()=>editItem(item);
+    const del=document.createElement('button');del.type='button';del.className='del';del.textContent='×';del.title='Ürünü sil';del.onclick=()=>deleteItem(item);
     actions.append(note,price,edit,del);el.append(check,content,actions);$('items').append(el);
   });
   $('clear').hidden=!bought;
 }
+async function sendChangeNotification(title,body){
+  try{
+    const {data:{session}}=await client.auth.getSession();
+    if(!session?.access_token)return;
+    const {error}=await client.functions.invoke('send-push',{
+      body:{title,body},
+      headers:{Authorization:'Bearer '+session.access_token}
+    });
+    if(error)console.warn('Bildirim gönderilemedi:',error);
+  }catch(error){console.warn('Bildirim gönderme hatası:',error);}
+}
 async function toggleBought(item){
-  const next=!item.done, now=next?new Date().toISOString():null;
+  const next=!item.done,now=next?new Date().toISOString():null;
   const {error}=await client.from(TABLE).update({is_bought:next,bought_at:now}).eq('id',item.id);
   if(error){notify('Güncellenemedi: '+error.message);return;}
-  await loadItems(true);notify(next?'Alındı tarihi kaydedildi':'Ürün tekrar alınacaklara taşındı');
+  await loadItems(true);
+  notify(next?'Alındı tarihi kaydedildi':'Ürün tekrar alınacaklara taşındı');
+  sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, "${item.name}" ürününü ${next?'alındı':'alınacak'} olarak işaretledi.`);
+}
+async function toggleUrgent(item){
+  const next=!item.urgent;
+  const {error}=await client.from(TABLE).update({is_urgent:next}).eq('id',item.id);
+  if(error){notify('Acil durumu değiştirilemedi: '+error.message);return;}
+  await loadItems(true);
+  notify(next?'Ürün acil olarak işaretlendi':'Acil işareti kaldırıldı');
+  sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, "${item.name}" ürününün acil durumunu değiştirdi.`);
 }
 async function editItem(item){
   const value=prompt('Ürün adını düzenle:',item.name);
-  if(!value||!value.trim())return;
-  const {error}=await client.from(TABLE).update({name:value.trim()}).eq('id',item.id);
+  if(value===null||!value.trim())return;
+  const clean=value.trim();
+  const {error}=await client.from(TABLE).update({name:clean}).eq('id',item.id);
   if(error){notify('Düzenlenemedi: '+error.message);return;}
   await loadItems(true);notify('Ürün güncellendi');
+  sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, "${clean}" ürününün adını değiştirdi.`);
 }
 async function deleteItem(item){
   if(!confirm('"'+item.name+'" listeden silinsin mi?'))return;
   const {error}=await client.from(TABLE).delete().eq('id',item.id);
   if(error){notify('Silinemedi: '+error.message);return;}
   await loadItems(true);notify('Ürün silindi');
+  sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, "${item.name}" ürününü sildi.`);
 }
-function openNote(item){activeItem=item;$('noteTitle').textContent='❕ '+item.name+' · Not';$('noteInput').value=item.note||'';$('noteAudit').textContent=item.noteBy?'Son düzenleyen: '+item.noteBy+' · '+stamp(item.noteUpdatedAt):'Henüz not eklenmemiş.';$('noteSheet').classList.add('open');}
-function openPrices(item){activeItem=item;$('priceTitle').textContent='₺ '+item.name+' · Fiyat Geçmişi';$('priceInput').value='';renderPrices();$('priceSheet').classList.add('open');}
+function openNote(item){
+  activeItem=item;$('noteTitle').textContent='❕ '+item.name+' · Not';
+  $('noteInput').value=item.note||'';
+  $('noteAudit').textContent=item.noteBy?'Son düzenleyen: '+displayName(item.noteBy)+' · '+stamp(item.noteUpdatedAt):'Henüz not eklenmemiş.';
+  $('noteSheet').classList.add('open');
+}
+function openPrices(item){
+  activeItem=item;$('priceTitle').textContent='₺ '+item.name+' · Fiyat Geçmişi';
+  $('priceInput').value='';renderPrices();$('priceSheet').classList.add('open');
+}
 function closeSheet(id){$(id).classList.remove('open');}
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet(b.dataset.close));
-document.querySelectorAll('.sheet-backdrop').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg)closeSheet(bg.id)}));
-async function saveItemFields(fields,success){if(!activeItem)return;const {error}=await client.from(TABLE).update(fields).eq('id',activeItem.id);if(error){notify('Kaydedilemedi: '+error.message);return false;}await loadItems(true);activeItem=items.find(i=>i.id===activeItem.id)||null;if(success)notify(success);return true;}
-$('saveNote').onclick=async()=>{if(!activeItem)return;const note=$('noteInput').value.trim();const ok=await saveItemFields({note,note_by:note? (currentUser?.email||'Bilinmiyor') : null,note_updated_at:note?new Date().toISOString():null},'Not kaydedildi.');if(ok)closeSheet('noteSheet');};
-$('deleteNote').onclick=async()=>{if(!activeItem)return;if(!confirm('Bu ürünün notu silinsin mi?'))return;const ok=await saveItemFields({note:''},'Not silindi.');if(ok){$('noteInput').value='';closeSheet('noteSheet');}};
-function renderPrices(){const list=$('priceList');list.innerHTML='';const rows=[...(activeItem?.prices||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Henüz fiyat eklenmemiş.';list.append(empty);return;}rows.forEach(row=>{const wrap=document.createElement('div');wrap.className='price-row';const left=document.createElement('div');const val=document.createElement('div');val.className='price-value';val.textContent=Number(row.amount).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';const date=document.createElement('div');date.className='price-date';date.textContent=stamp(row.created_at);const by=document.createElement('div');by.className='price-by';by.textContent='Ekleyen: '+(row.added_by||'Bilinmiyor');left.append(val,date,by);const del=document.createElement('button');del.className='price-delete';del.textContent='▢';del.title='Fiyatı sil';del.onclick=()=>deletePrice(row.id);wrap.append(left,del);list.append(wrap);});}
-$('addPrice').onclick=async()=>{if(!activeItem)return;const raw=$('priceInput').value.trim().replace(/\s/g,'').replace(',','.');const amount=Number(raw);if(!raw||!Number.isFinite(amount)||amount<=0){notify('Geçerli bir fiyat girin.');return;}const prices=[...(activeItem.prices||[]),{id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),amount,created_at:new Date().toISOString(),added_by:currentUser?.email||'Bilinmiyor'}];const ok=await saveItemFields({price_history:prices},'Fiyat eklendi.');if(ok){$('priceInput').value='';renderPrices();}};
-async function deletePrice(id){if(!activeItem)return;const prices=(activeItem.prices||[]).filter(p=>p.id!==id);const ok=await saveItemFields({price_history:prices},'Fiyat silindi.');if(ok)renderPrices();}
-
-$('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>closeSheet(button.dataset.close)));
+document.querySelectorAll('.sheet-backdrop').forEach(bg=>bg.addEventListener('click',event=>{if(event.target===bg)closeSheet(bg.id);}));
+async function saveItemFields(fields,success,notificationText){
+  if(!activeItem)return false;
+  const itemId=activeItem.id;
+  const {error}=await client.from(TABLE).update(fields).eq('id',itemId);
+  if(error){notify('Kaydedilemedi: '+error.message);return false;}
+  await loadItems(true);activeItem=items.find(i=>i.id===itemId)||null;
+  if(success)notify(success);
+  if(notificationText)sendChangeNotification('Alışveriş listesi güncellendi',notificationText);
+  return true;
+}
+$('saveNote').onclick=async()=>{
+  if(!activeItem)return;
+  const note=$('noteInput').value.trim();
+  const ok=await saveItemFields({
+    note,note_by:note?(currentUser?.email||'Bilinmiyor'):null,
+    note_updated_at:note?new Date().toISOString():null
+  },'Not kaydedildi.',`${displayName(currentUser.email)}, "${activeItem.name}" ürününün notunu güncelledi.`);
+  if(ok)closeSheet('noteSheet');
+};
+$('deleteNote').onclick=async()=>{
+  if(!activeItem)return;
+  if(!confirm('Bu ürünün notu silinsin mi?'))return;
+  const itemName=activeItem.name;
+  const ok=await saveItemFields({note:'',note_by:null,note_updated_at:null},'Not silindi.',`${displayName(currentUser.email)}, "${itemName}" ürününün notunu sildi.`);
+  if(ok){$('noteInput').value='';closeSheet('noteSheet');}
+};
+function renderPrices(){
+  const list=$('priceList');list.replaceChildren();
+  const rows=[...(activeItem?.prices||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Henüz fiyat eklenmemiş.';list.append(empty);return;}
+  rows.forEach(row=>{
+    const wrap=document.createElement('div');wrap.className='price-row';
+    const left=document.createElement('div');
+    const val=document.createElement('div');val.className='price-value';
+    val.textContent=Number(row.amount).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';
+    const date=document.createElement('div');date.className='price-date';date.textContent=stamp(row.created_at);
+    const by=document.createElement('div');by.className='price-by';by.textContent='Ekleyen: '+displayName(row.added_by||'');
+    left.append(val,date,by);
+    const del=document.createElement('button');del.type='button';del.className='price-delete';del.textContent='▢';del.title='Fiyatı sil';del.onclick=()=>deletePrice(row.id);
+    wrap.append(left,del);list.append(wrap);
+  });
+}
+$('addPrice').onclick=async()=>{
+  if(!activeItem)return;
+  const raw=$('priceInput').value.trim().replace(/\s/g,'').replace(',','.');
+  const amount=Number(raw);
+  if(!raw||!Number.isFinite(amount)||amount<=0){notify('Geçerli bir fiyat girin.');return;}
+  const itemName=activeItem.name;
+  const prices=[...(activeItem.prices||[]),{
+    id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
+    amount,created_at:new Date().toISOString(),added_by:currentUser?.email||'Bilinmiyor'
+  }];
+  const ok=await saveItemFields({price_history:prices},'Fiyat eklendi.',`${displayName(currentUser.email)}, "${itemName}" ürününe fiyat ekledi.`);
+  if(ok){$('priceInput').value='';renderPrices();}
+};
+async function deletePrice(id){
+  if(!activeItem)return;
+  const itemName=activeItem.name;
+  const prices=(activeItem.prices||[]).filter(p=>p.id!==id);
+  const ok=await saveItemFields({price_history:prices},'Fiyat silindi.',`${displayName(currentUser.email)}, "${itemName}" ürününün fiyat kaydını sildi.`);
+  if(ok)renderPrices();
+}
+$('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();
   const email=$('email').value.trim(),password=$('password').value;
   $('loginButton').disabled=true;$('loginButton').textContent='Giriş yapılıyor…';
   const {data,error}=await client.auth.signInWithPassword({email,password});
   $('loginButton').disabled=false;$('loginButton').textContent='Giriş yap';
-  if(error){notify('Giriş yapılamadı. E-posta veya şifreyi kontrol edin.');return;}
+  if(error){notify('Giriş yapılamadı. E-posta veya şifreyi kontrol edin.');console.error(error);return;}
   currentUser=data.user;await startApp();
 });
 $('forgotButton').onclick=async()=>{
@@ -287,118 +391,95 @@ $('forgotButton').onclick=async()=>{
 $('logoutButton').onclick=async()=>{
   await client.auth.signOut();currentUser=null;items=[];showLogin();notify('Çıkış yapıldı.');
 };
-$('form').addEventListener('submit',async e=>{
-  e.preventDefault();const name=$('entry').value.trim();if(!name)return;
+$('form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const name=$('entry').value.trim();if(!name)return;
   if(items.some(x=>x.name.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr')&&!x.done)){notify('Bu ürün zaten listede.');return;}
   const {error}=await client.from(TABLE).insert({
-    name,quantity:'1',is_bought:false,is_urgent:false,created_by:currentUser.id,created_by_email:currentUser.email,created_at:new Date().toISOString(),bought_at:null
+    name,quantity:'1',is_bought:false,is_urgent:false,
+    created_by:currentUser.id,created_by_email:currentUser.email,
+    created_at:new Date().toISOString(),bought_at:null
   });
-  if(error){notify('Ürün eklenemedi: '+error.message);return;}
-  $('entry').value='';filter='todo';await loadItems(true);$('entry').blur();notify('Ürün ve eklenme saati kaydedildi.');
+  if(error){notify('Ürün eklenemedi: '+error.message);console.error(error);return;}
+  $('entry').value='';filter='todo';await loadItems(true);$('entry').blur();
+  notify('Ürün ve eklenme saati kaydedildi.');
+  sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, listeye "${name}" ürününü ekledi.`);
 });
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render();});
+document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;render();}));
 $('clear').onclick=async()=>{
   const ids=items.filter(x=>x.done).map(x=>x.id);if(!ids.length)return;
   if(!confirm(`${ids.length} alınmış ürün listeden silinsin mi?`))return;
   const {error}=await client.from(TABLE).delete().in('id',ids);
   if(error){notify('Temizlenemedi: '+error.message);return;}
   await loadItems(true);notify('Alınan ürünler temizlendi.');
+  sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, alınmış ürünleri listeden temizledi.`);
 };
+function urlBase64ToUint8Array(base64String){
+  const padding='='.repeat((4-base64String.length%4)%4);
+  const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(base64);
+  return Uint8Array.from([...raw].map(char=>char.charCodeAt(0)));
+}
+async function registerServiceWorker(){
+  if(!('serviceWorker' in navigator))return null;
+  try{
+    serviceWorkerRegistration=await navigator.serviceWorker.register('/alisveris-uygulamam/sw.js',{scope:'/alisveris-uygulamam/'});
+    await navigator.serviceWorker.ready;
+    return serviceWorkerRegistration;
+  }catch(error){console.error('Service worker kurulamadı:',error);return null;}
+}
+$('enableNotifications').addEventListener('click',async()=>{
+  const button=$('enableNotifications');
+  try{
+    if(!currentUser){notify('Önce giriş yapmalısınız.');return;}
+    if(!('PushManager' in window)||!('serviceWorker' in navigator)||!('Notification' in window)){
+      notify('Bu cihaz veya tarayıcı web bildirimlerini desteklemiyor.');return;
+    }
+    if(!window.isSecureContext){notify('Bildirimler için güvenli bağlantı gerekiyor.');return;}
+    button.disabled=true;button.textContent='Açılıyor…';
+    const permission=await Notification.requestPermission();
+    if(permission!=='granted'){notify('Bildirim izni verilmedi.');return;}
+    const registration=serviceWorkerRegistration||await registerServiceWorker();
+    if(!registration)throw new Error('Bildirim servisi başlatılamadı. Ana ekrana eklenmiş uygulamadan tekrar deneyin.');
+    let subscription=await registration.pushManager.getSubscription();
+    if(!subscription){
+      subscription=await registration.pushManager.subscribe({
+        userVisibleOnly:true,
+        applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }
+    const keys=subscription.toJSON().keys||{};
+    if(!keys.p256dh||!keys.auth)throw new Error('Bildirim anahtarları alınamadı.');
+    const {error}=await client.from('push_subscriptions').upsert({
+      user_id:currentUser.id,endpoint:subscription.endpoint,p256dh:keys.p256dh,auth:keys.auth
+    },{onConflict:'endpoint'});
+    if(error)throw error;
+    notify('Bildirimler başarıyla açıldı!');
+  }catch(error){
+    console.error('Bildirim kurulumu:',error);
+    notify('Bildirim hatası: '+(error.message||'Bilinmeyen hata'));
+  }finally{
+    button.disabled=false;button.textContent='🔔 Bildirimleri Aç';
+  }
+});
+(async()=>{
+  await registerServiceWorker();
+  const {data,error}=await client.auth.getSession();
+  if(error)console.error('Oturum kontrolü:',error);
+  if(data?.session?.user){currentUser=data.session.user;await startApp();}
+  else showLogin();
+})();
 async function startApp(){
   if(!currentUser)return;
-  filter='todo';
-  showApp();
+  filter='todo';showApp();
   await loadItems();
-  if(channel)client.removeChannel(channel);
+  if(channel)await client.removeChannel(channel);
   channel=client.channel('shared-shopping-items')
     .on('postgres_changes',{event:'*',schema:'public',table:TABLE},()=>loadItems(true))
     .subscribe();
   if(refreshTimer)clearInterval(refreshTimer);
-  refreshTimer=setInterval(()=>loadItems(true),5000);
-}
-(async()=>{
-  const {data:{session}}=await client.auth.getSession();
-  if(session?.user){currentUser=session.user;await startApp();}
-  else showLogin();
-})();
-</script>
-  <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', async () => {
-    try {
-      await navigator.serviceWorker.register(
-        '/alisveris-uygulamam/sw.js',
-        { scope: '/alisveris-uygulamam/' }
-      );
-      console.log('Bildirim sistemi hazır.');
-    } catch (error) {
-      console.error('Bildirim sistemi kurulamadı:', error);
-    }
-  });
+  refreshTimer=setInterval(()=>loadItems(true),7000);
 }
 </script>
-  
-<script>
-function urlBase64ToUint8Array(base64String) {
-  const padding = '='.repeat((4 - base64String.length % 4) % 4);
-  const base64 = (base64String + padding)
-    .replace(/-/g, '+')
-    .replace(/_/g, '/');
-  const raw = atob(base64);
-  return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
-}
-
-document.getElementById('enableNotifications').addEventListener('click', async () => {
-  try {
-    if (!currentUser) {
-      notify('Önce giriş yapmalısınız.');
-      return;
-    }
-
-    if (!('PushManager' in window) || !('serviceWorker' in navigator)) {
-      notify('Bu cihaz bildirimleri desteklemiyor.');
-      return;
-    }
-
-    const permission = await Notification.requestPermission();
-
-    if (permission !== 'granted') {
-      notify('Bildirim izni verilmedi.');
-      return;
-    }
-
-    const registration = await navigator.serviceWorker.ready;
-
-    let subscription = await registration.pushManager.getSubscription();
-
-    if (!subscription) {
-      subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(
-          'BLPuzt53jAyxyffMYLqUyenmWsTdUYA51VaSnmHc1vSN63bBXpxdtZJ7d1VOfAs7qwG3k02yzvCLKssQ3tJkvkQ'
-        )
-      });
-    }
-
-    const keys = subscription.toJSON().keys;
-
-    const { error } = await client
-      .from('push_subscriptions')
-      .upsert({
-        user_id: currentUser.id,
-        endpoint: subscription.endpoint,
-        p256dh: keys.p256dh,
-        auth: keys.auth
-      }, { onConflict: 'endpoint' });
-
-    if (error) throw error;
-
-    notify('Bildirimler başarıyla açıldı!');
-  } catch (error) {
-    notify('Bildirim hatası: ' + error.message);
-  }
-});
-</script>
-
 </body>
 </html>
