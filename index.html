@@ -153,7 +153,13 @@ function notify(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>$('toast').classList.remove('show'),2200);
 }
-function showLogin(){
+function displayName(email){
+  const e=(email||'').toLowerCase();
+  if(e==='besiktas8339@gmail.com') return 'Elmas ERKOL';
+  if(e==='muhammet.erkol.42@gmail.com') return 'Muhammet ERKOL';
+  return email||'Bilinmiyor';
+}
+  function showLogin(){
   $('login').style.display='block'; $('app').style.display='none';
   if(refreshTimer) clearInterval(refreshTimer);
   if(channel){client.removeChannel(channel);channel=null;}
@@ -163,7 +169,7 @@ function showApp(){
   $('userLine').textContent=currentUser?.email || '';
 }
 function fromRow(row){
-  return {id:row.id,name:row.name,done:!!row.is_bought,createdAt:row.created_at,boughtAt:row.bought_at,note:row.note||'',noteBy:row.note_by||'',noteUpdatedAt:row.note_updated_at||null,prices:Array.isArray(row.price_history)?row.price_history:[]};
+  return {id:row.id,name:row.name,done:!!row.is_bought,createdAt:row.created_at,createdByEmail:row.created_by_email||'',boughtAt:row.bought_at,note:row.note||'',noteBy:row.note_by||'',noteUpdatedAt:row.note_updated_at||null,prices:Array.isArray(row.price_history)?row.price_history:[]};
 }
 async function loadItems(silent=false){
   if(!currentUser) return;
@@ -188,7 +194,11 @@ function render(){
     const content=document.createElement('div');content.className='content';
     const name=document.createElement('span');name.className='name';name.textContent=x.name;
     const meta=document.createElement('div');meta.className='meta';
-    const created=document.createElement('span');created.textContent='＋ Eklendi: '+stamp(x.createdAt);meta.append(created);
+    const created=document.createElement('span');
+created.textContent='＋ Eklendi: '+stamp(x.createdAt);
+const addedBy=document.createElement('span');
+addedBy.textContent='👤 Ekleyen: '+displayName(x.createdByEmail);
+meta.append(created,addedBy);
     if(x.done&&x.boughtAt){const boughtAt=document.createElement('span');boughtAt.textContent='✓ Alındı: '+stamp(x.boughtAt);meta.append(boughtAt);}
     const status=document.createElement('span');status.className='status';status.textContent=x.done?'Alındı':'Alınacak';
     content.append(name,meta,status);
@@ -255,7 +265,7 @@ $('form').addEventListener('submit',async e=>{
   e.preventDefault();const name=$('entry').value.trim();if(!name)return;
   if(items.some(x=>x.name.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr')&&!x.done)){notify('Bu ürün zaten listede.');return;}
   const {error}=await client.from(TABLE).insert({
-    name,quantity:'1',is_bought:false,created_by:currentUser.id,created_at:new Date().toISOString(),bought_at:null
+    name,quantity:'1',is_bought:false,created_by:currentUser.id,created_by_email:currentUser.email,created_at:new Date().toISOString(),bought_at:null
   });
   if(error){notify('Ürün eklenemedi: '+error.message);return;}
   $('entry').value='';filter='todo';await loadItems(true);$('entry').blur();notify('Ürün ve eklenme saati kaydedildi.');
