@@ -48,7 +48,14 @@ header > div:first-child{
 .tab.active{background:var(--green);color:white}
 .item{display:flex;align-items:flex-start;gap:10px;background:var(--paper);border:1px solid #fff;border-radius:16px;padding:13px;margin:9px 0;box-shadow:0 4px 14px rgba(56,69,59,.045)}
 .item.done{background:var(--rose-bg);border-color:#f0d9d7}
-.check{width:25px;height:25px;border:1.7px solid #b8c2b9;border-radius:8px;display:grid;place-items:center;flex-shrink:0;color:white;font-weight:900;background:transparent;margin-top:1px}
+.check{width:25px;height:25px;border:1.7px solid #b8c2b9;border-radius:8px;display:grid;place-items:center;flex-shrink:0;color:white;font-weight:900;background:transparent;margin-top:1px}.check{
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.check.checking{
+  background:var(--rose);
+  border-color:var(--rose);
+  transform:scale(1.15);
+}
 .done .check{background:var(--rose);border-color:var(--rose)}
 .content{flex:1;min-width:0}
 .name{font-size:14px;font-weight:750;overflow-wrap:anywhere;display:block;margin:2px 0 7px}
@@ -246,7 +253,7 @@ function render(){
     const el=document.createElement('div');el.className='item'+(item.done?' done':'');
     const check=document.createElement('button');check.type='button';check.className='check';check.textContent=item.done?'✓':'';
     check.setAttribute('aria-label',item.done?'Alınmadı olarak işaretle':'Alındı olarak işaretle');
-    check.onclick=()=>toggleBought(item);
+    check.onclick=()=>toggleBought(item,check);
     const content=document.createElement('div');content.className='content';
     const name=document.createElement('span');name.className='name';name.textContent=item.name;
     const meta=document.createElement('div');meta.className='meta';
@@ -286,13 +293,34 @@ async function sendChangeNotification(title,body){
     if(error)console.warn('Bildirim gönderilemedi:',error);
   }catch(error){console.warn('Bildirim gönderme hatası:',error);}
 }
-async function toggleBought(item){
-  const next=!item.done,now=next?new Date().toISOString():null;
-  const {error}=await client.from(TABLE).update({is_bought:next,bought_at:now}).eq('id',item.id);
-  if(error){notify('Güncellenemedi: '+error.message);return;}
+async function toggleBought(item,button){
+  const next=!item.done;
+
+  if(next){
+    button.textContent='✓';
+    button.classList.add('checking');
+    button.disabled=true;
+    await new Promise(resolve=>setTimeout(resolve,500));
+  }
+
+  const now=next?new Date().toISOString():null;
+  const {error}=await client.from(TABLE)
+    .update({is_bought:next,bought_at:now})
+    .eq('id',item.id);
+
+  if(error){
+    notify('Güncellenemedi: '+error.message);
+    await loadItems(true);
+    return;
+  }
+
   await loadItems(true);
   notify(next?'Alındı tarihi kaydedildi':'Ürün tekrar alınacaklara taşındı');
-  sendChangeNotification('Alışveriş listesi güncellendi',`${displayName(currentUser.email)}, "${item.name}" ürününü ${next?'alındı':'alınacak'} olarak işaretledi.`);
+
+  sendChangeNotification(
+    'Alışveriş listesi güncellendi',
+    `${displayName(currentUser.email)}, "${item.name}" ürününü ${next?'alındı':'alınacak'} olarak işaretledi.`
+  );
 }
 async function toggleUrgent(item){
   const next=!item.urgent;
