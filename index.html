@@ -907,11 +907,7 @@ function showAppConfirm(message) {
     } catch (e) {}
   }
 
-  alert('Silme başarısız: ' + errorMessage);
-  deleteButton.disabled = false;
-  deleteButton.textContent = 'Hesabı Sil';
-  return;
-}
+ 
           alert('Silme başarısız: ' + (result?.error || deleteError.message));
           deleteButton.disabled = false;
           deleteButton.textContent = 'Hesabı Sil';
