@@ -209,7 +209,7 @@ function showLogin(){
 function showApp(){
   $('login').style.display='none';
   $('app').style.display='block';
-  $('userLine').textContent=displayName(currentUser?.email);
+  $('userLine').textContent=currentUser?.email||'';
 }
 function fromRow(row){
   return {
