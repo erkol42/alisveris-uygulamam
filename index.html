@@ -45,6 +45,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:10p
 .done .status{background:#ebcdca;color:#925e61}
 .actions{display:flex;gap:5px;align-items:center;flex-shrink:0}
 .action-icon{width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--green-dark);font-size:19px;font-weight:850;display:grid;place-items:center;padding:0}
+.action-icon.has-data{position:relative;background:var(--green-dark);color:#fff}
+.action-icon.has-data::after{content:"✓";position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--green-dark);border:1px solid var(--green-dark);font-size:9px;font-weight:900;line-height:1}
 .edit,.del{background:transparent;color:#8a938b;font-size:17px;padding:4px 5px;border-radius:8px}
 .del{font-size:21px;color:#b18b89}
 .sheet-backdrop{position:fixed;inset:0;background:rgba(35,45,38,.28);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
@@ -188,9 +190,9 @@ function render(){
     const status=document.createElement('span');status.className='status';status.textContent=x.done?'Alındı':'Alınacak';
     content.append(name,meta,status);
     const actions=document.createElement('div');actions.className='actions';
-    const note=document.createElement('button');note.className='action-icon';note.textContent='!';note.title='Ürün notu';note.setAttribute('aria-label','Ürün notunu aç');
-    if(x.note)note.style.background='#cbdcc9';note.onclick=()=>openNote(x);
-    const price=document.createElement('button');price.className='action-icon';price.textContent='₺';price.title='Fiyat geçmişi';price.setAttribute('aria-label','Fiyat geçmişini aç');price.onclick=()=>openPrices(x);
+    const note=document.createElement('button');note.className='action-icon';note.textContent='!';note.title=x.note?'Not var · Notu aç':'Not ekle';note.setAttribute('aria-label',x.note?'Bu üründe not var; notu aç':'Ürün notu ekle');
+    if(x.note)note.classList.add('has-data');note.onclick=()=>openNote(x);
+    const price=document.createElement('button');price.className='action-icon';price.textContent='₺';const hasPrice=Array.isArray(x.prices)&&x.prices.length>0;price.title=hasPrice?'Fiyat kaydı var · Fiyat geçmişini aç':'Fiyat ekle';price.setAttribute('aria-label',hasPrice?'Bu ürünün fiyat kaydı var; fiyat geçmişini aç':'Fiyat geçmişi ekle');if(hasPrice)price.classList.add('has-data');price.onclick=()=>openPrices(x);
     const edit=document.createElement('button');edit.className='edit';edit.textContent='✎';edit.title='Ürünü düzenle';edit.onclick=()=>editItem(x);
     const del=document.createElement('button');del.className='del';del.textContent='×';del.title='Ürünü sil';del.onclick=()=>deleteItem(x);
     actions.append(note,price,edit,del);el.append(check,content,actions);$('items').append(el);
